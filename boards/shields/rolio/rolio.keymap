@@ -51,11 +51,17 @@
         scroll_up_down: scroll_up_down {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
+            // Hold each scroll "tap" for 20 ms: &msc sends its first scroll step
+            // after 16 ms, so the 5 ms default produces no scroll at all.
+            tap-ms = <20>;
             bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;  // touchpad-style: roll toward you = scroll down the page
         };
         scroll_left_right: scroll_left_right {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
+            // Hold each scroll "tap" for 20 ms: &msc sends its first scroll step
+            // after 16 ms, so the 5 ms default produces no scroll at all.
+            tap-ms = <20>;
             bindings = <&msc SCRL_RIGHT>, <&msc SCRL_LEFT>;
         };
         kb_light: kb_light {
